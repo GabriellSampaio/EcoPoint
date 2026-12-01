@@ -112,13 +112,13 @@
                     </button>
                 </form>
 
-                <div class="quick-cred-card" onclick="preencherAcesso('admin', 'admin@ecopoint.com', 'admin123')">
+                <?php /*<div class="quick-cred-card" onclick="preencherAcesso('admin', 'admin@ecopoint.com', 'admin123')">
                     <div class="quick-cred-info">
                         <strong>Acesso Rápido (Seeder)</strong>
                         <span>admin@ecopoint.com &middot; Senha: admin123</span>
                     </div>
                     <span class="quick-cred-action">Preencher &rarr;</span>
-                </div>
+                </div>*/ ?>
             </div>
         </div>
 
