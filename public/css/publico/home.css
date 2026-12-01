@@ -433,7 +433,6 @@ option:hover {
     justify-content: center;
     width: 100%;
     margin-block: 2rem;
-
     min-height: 50vh;
     height: 50vh;
     flex-wrap: wrap;
@@ -442,11 +441,9 @@ option:hover {
 #local #map-area #map-local {
     min-width: 45%;
     width: 70%;
-    
     border-radius: 20px;
     box-shadow: 4px 3px 12px #858585b9;
     outline: none;
-
     position: relative;
     overflow: hidden;
 }
@@ -483,7 +480,6 @@ option:hover {
     min-width: 0;
     width: 25%;
     margin-left: 5%;
-    
     border-radius: 20px;
     display: flex;
     flex-direction: column;
@@ -695,17 +691,24 @@ option:hover {
         width: 90vw;
         flex-direction: column;
         align-items: center;
+        height: auto !important;
+        min-height: auto !important;
     }
 
     #local #map-area #map-local {
-        width: 100%;
+        width: 100% !important;
+        height: 350px !important;     /* Altura fixa obrigatória para o mapa aparecer no celular */
+        min-height: 350px !important;
     }
 
     #local #map-area #simple-desc {
-        width: 100%;
-        height: auto;
+        width: 100% !important;
+        height: auto !important;
+        min-height: auto !important;
         padding-block: 1rem;
         box-sizing: border-box;
+        margin-left: 0 !important;
+        margin-top: 1rem !important; /* Espaço entre o mapa e a caixinha */
     }
 }
 
@@ -904,13 +907,23 @@ option:hover {
         text-align: center;
     }
 
+    #local #map-area {
+        width: 92vw;
+    }
+
     #local #map-area #map-local {
-        height: 500px;
-        border-radius: 16px;
+        height: 320px !important; /* Um pouco mais compacto em telas muito pequenas */
+        min-height: 320px !important;
     }
 
     #local #map-area #simple-desc {
-        border-radius: 16px;
+        width: 100%;
+        height: auto;
+        min-height: auto;
+        padding-block: 1rem;
+        box-sizing: border-box;
+        margin-left: 0;
+        margin-top: 1rem; /* Dá um espaço de respiro entre o mapa e a caixinha */
     }
 
     #local #map-area #simple-desc #nome-ecoponto {
