@@ -535,7 +535,6 @@ body.login-ong-theme header .nav-container .menu-toggle span {
     border-radius: 10px;
     background: #F4FBE9;
     border: 1px dashed #9fc56b;
-    display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 0.75rem;
