@@ -150,7 +150,7 @@ php artisan test --filter=AuthTest
 ## 🚀 6. Como Rodar o Projeto Localmente
 
 ### Pré-requisitos
-- **PHP 8.2+** (ou Laragon PHP 8.3).
+- **PHP 8.3+** (ou Laragon PHP 8.3).
 - **MySQL** rodando (ex.: XAMPP, Laragon ou Docker).
 - **Composer** instalado.
 
@@ -180,3 +180,38 @@ php artisan test --filter=AuthTest
 <div align="center">
     <img class="image-placeholder" src="https://i.imgur.com/XGUDSpn.png" alt="Logo-Ecopoints" style="width:300px;">
 </div>
+
+## 🚂 7. Deploy em produção na Railway
+
+A Railway detecta o Laravel pelo arquivo `artisan` e usa o Railpack para instalar as dependências PHP, compilar os assets do `package.json` e iniciar a aplicação com FrankenPHP. O projeto já possui `npm run build`; não precisa de `Dockerfile` nem de um script `start` próprio.
+
+1. Crie um projeto Railway, conecte este repositório e adicione um serviço MySQL no mesmo projeto. Mantenha o banco privado.
+2. No serviço da aplicação, configure as variáveis abaixo. Troque `MySQL` pelo nome exato dado ao serviço do banco:
+
+   | Variável | Valor |
+   | --- | --- |
+   | `APP_ENV` | `production` |
+   | `APP_DEBUG` | `false` |
+   | `APP_KEY` | Gere com `php artisan key:generate --show` e salve somente nas variáveis da Railway |
+   | `APP_URL` | URL pública gerada para o serviço |
+   | `DB_CONNECTION` | `mysql` |
+   | `DB_URL` | `${{MySQL.MYSQL_URL}}` |
+   | `SESSION_DRIVER` | `database` |
+   | `CACHE_STORE` | `database` |
+   | `QUEUE_CONNECTION` | `database` |
+   | `LOG_LEVEL` | `info` |
+   | `RAILPACK_SKIP_MIGRATIONS` | `true` |
+
+3. Configure `php artisan migrate --force` como **Pre-deploy Command** do serviço da aplicação. Com `RAILPACK_SKIP_MIGRATIONS=true`, as migrations rodam uma vez antes do deploy, em vez de no início de cada instância.
+4. Configure o health check como `/up` (rota já habilitada no Laravel) e gere o domínio público nas configurações de networking.
+5. Se o sistema enviar e-mails, cadastre os dados SMTP como variáveis privadas da Railway: `MAIL_HOST`, `MAIL_PORT`, `MAIL_USERNAME`, `MAIL_PASSWORD`, `MAIL_FROM_ADDRESS`, `MAIL_FROM_NAME`, `MAIL_SUPPORT_ADDRESS`, `MAIL_FALECONOSCO_HOST`, `MAIL_FALECONOSCO_PORT`, `MAIL_FALECONOSCO_USERNAME`, `MAIL_FALECONOSCO_PASSWORD`, `MAIL_ONG_HOST`, `MAIL_ONG_PORT`, `MAIL_ONG_USERNAME` e `MAIL_ONG_PASSWORD`. Não coloque credenciais no repositório.
+
+### Arquivos enviados pelos usuários
+
+Logos e imagens são gravados no disco público local do Laravel. O disco da Railway é efêmero; para não perder esses arquivos em novos deploys, monte um volume persistente no caminho `/app/storage/app/public` do serviço. Um volume local não é compartilhado entre réplicas; para escalar horizontalmente, use armazenamento de objetos compatível com S3.
+
+### Cuidados antes de publicar
+
+- Não execute `php artisan migrate --seed` em produção: os seeders e credenciais documentados no modo local são para desenvolvimento.
+- Credenciais SMTP e uma chave de aplicação foram encontradas no `.env.example` versionado e foram removidas do exemplo. Como já constaram no histórico do Git, revogue e gere novas credenciais antes de produção; apagar o valor atual não o remove dos commits anteriores.
+- O arquivo `.env` local é ignorado pelo Git. Cadastre valores de produção diretamente nas variáveis privadas do serviço Railway.
