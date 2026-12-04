@@ -183,6 +183,12 @@ php artisan test --filter=AuthTest
 
 ## 🚂 7. Deploy em produção na Railway
 
+O EcoPoint está publicado na Railway, uma plataforma de hospedagem em nuvem que permite publicar aplicações diretamente a partir de um repositório GitHub.
+
+**Site em produção:** [https://ecopoint-production-ec24fea4.up.railway.app/](https://ecopoint-production-ec24fea4.up.railway.app/)
+
+Para colocar o projeto em deploy, o repositório foi conectado a um projeto Railway e a aplicação foi configurada como um serviço Laravel. Também foi criado um serviço MySQL privado dentro do mesmo projeto. Em cada atualização enviada ao GitHub, o Railway inicia um novo deploy, instala as dependências PHP e JavaScript, compila os arquivos do frontend e executa as migrations antes de publicar a versão atualizada.
+
 A Railway detecta o Laravel pelo arquivo `artisan` e usa o Railpack para instalar as dependências PHP, compilar os assets do `package.json` e iniciar a aplicação com FrankenPHP. O projeto já possui `npm run build`; não precisa de `Dockerfile` nem de um script `start` próprio.
 
 1. Crie um projeto Railway, conecte este repositório e adicione um serviço MySQL no mesmo projeto. Mantenha o banco privado.
